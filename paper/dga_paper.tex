@@ -61,8 +61,8 @@ sources. A hybrid model that defers to the Duval Triangle when unsure runs on a
 low-cost microcontroller, where it matches its reference implementation on
 every external case in well under a millisecond per diagnosis. Classifiers for
 dissolved gas analysis should therefore be reported on held-out sources against
-the Duval methods, and on-line monitors for power transformers need a
-fault-detection stage ahead of any classifier.
+the Duval methods, and online monitors for power transformers need a
+fault-detection stage before any classifier.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -75,49 +75,45 @@ microcontrollers, oil insulation, power transformers, random forests.
 \IEEEPARstart{G}{as} dissolved in the oil of a power transformer records the
 faults that produced it. Partial discharges release mostly hydrogen; arcing
 adds acetylene; overheating of oil shifts the balance from methane and ethane
-towards ethylene as the temperature rises \cite{duval2002}. Interpretation
+toward ethylene as the temperature rises \cite{duval2002}. Interpretation
 schemes turn the concentrations of H\textsubscript{2}, CH\textsubscript{4},
-C\textsubscript{2}H\textsubscript{2}, C\textsubscript{2}H\textsubscript{4} and
-C\textsubscript{2}H\textsubscript{6} into one of six fault classes: partial
+C\textsubscript{2}H\textsubscript{2}, C\textsubscript{2}H\textsubscript{4}, and C\textsubscript{2}H\textsubscript{6} into one of six fault classes: partial
 discharge (PD), discharges of low and high energy (D1, D2), and thermal faults
-below 300\,\textdegree C (T1), between 300 and 700\,\textdegree C (T2) and above
+below 300\,\textdegree C (T1), between 300\,\textdegree C and 700\,\textdegree C (T2), and above
 700\,\textdegree C (T3). The ratio codes of IEC~60599
-\cite{iec60599}, Duval Triangle~1 \cite{duval2002} and
-the Duval Pentagon \cite{duval2014} are the schemes in common use, and IEEE
+\cite{iec60599}, Duval Triangle~1 \cite{duval2002}, and the Duval Pentagon \cite{duval2014} are the schemes in common use, and IEEE
 C57.104 adds limits on gas levels and rates of increase that decide when a
 diagnosis is needed at all \cite{ieeec57}. The schemes do not always agree,
 and cases near zone boundaries are easily misread \cite{duvaldukarm2005,
 bakar2014}.
 
-Oil samples sent to a laboratory are typically months apart, so on-line gas
+Oil samples sent to a laboratory are typically months apart, so online gas
 monitors are fitted to critical units \cite{bustamante2019}. A classifier
 running on a cheap microcontroller beside such a monitor could turn each
 reading into a fault class with a confidence attached. Learned classifiers for
 DGA have a long history: neural networks combined with expert rules
-\cite{ghoneim2016}, support-vector machines \cite{bacha2012, li2016j}, fuzzy
-logic \cite{abusiada2013} and hybrid schemes built on the rule methods
+\cite{ghoneim2016}, support vector machines \cite{bacha2012, li2016j}, fuzzy logic \cite{abusiada2013}, and hybrid schemes built on the rule methods
 \cite{ghoneimtaha2016}. Recent studies have added synthetic records for scarce
-fault classes \cite{kumar2024}, tolerance to measurement noise
-\cite{taha2021} and models whose decisions can be read directly
+fault classes \cite{kumar2024}, tolerance to measurement noise \cite{taha2021}, and models whose decisions can be read directly
 \cite{liao2024}. Tree ensembles in particular can be compiled for
 microcontrollers with little memory \cite{saha2022, tabanelli2022}.
 
-How such classifiers are tested decides what their reported accuracy means.
+How such classifiers are tested determines what their reported accuracy means.
 When a pooled dataset is split at random, samples of one transformer, and
 records of one utility or laboratory, fall on both sides of the split. A
 transformer sampled several times contributes near-copies of the same fault,
-and each source brings its own sampling practice, chromatograph and labelling
+and each source brings its own sampling practice, chromatograph, and labeling
 habits. Leakage of this kind between training and test data has been found
 to inflate results in hundreds of published studies across many fields
 \cite{kapoor2023}, and grouped or
 blocked cross-validation is the standard answer when records come in clusters
 \cite{roberts2017}. A model that meets a new fleet also faces a shift in the
-data distribution itself \cite{quinonero2009}. An on-line monitor sold to a new
+data distribution itself \cite{quinonero2009}. An online monitor sold to a new
 utility is in exactly that position.
 
 Work on transfer between fleets has begun, but it assumes access to data from
 the new fleet. Lin \textit{et al.} pretrained a network on a large source
-dataset and then trained it further on a small one from the target
+dataset and then trained it further on a small dataset from the target
 \cite{lin2022}. Mahmoodiyan \textit{et al.} adapted a model trained on Egyptian
 and Indian utility records to the IEC TC\,10 cases, used 30\% to 90\% of those
 cases in training, and did not report the accuracy before adaptation
@@ -127,11 +123,9 @@ authors' knowledge, no study has measured what a DGA classifier scores on a
 source it never saw, with no data from that source used in training, against
 the Duval methods on the same records. That is the gap this paper addresses.
 
-This paper measures how much the evaluation protocol changes the accuracy of
-DGA classifiers and what follows for a microcontroller-based monitor. It uses
+This paper measures how much the evaluation protocol changes the accuracy of DGA classifiers, and what follows for a microcontroller-based monitor. It uses
 a public compilation of records from six sources that states, for every row,
-the transformer, the source and how the label was obtained \cite{picl}; the
-authors of that compilation study unseen sources and records without a fault
+the transformer, the source, and how the label was obtained \cite{picl}. The authors of that compilation study unseen sources and records without a fault
 with a method of their own. Our contributions are as follows.
 \begin{enumerate}
 \item One random forest is scored under five protocols, from random
@@ -141,10 +135,10 @@ with a method of their own. Our contributions are as follows.
       new source from that of a smaller training set and a different class mix.
 \item Source-balanced training weights are tested over 20 training seeds,
       with confidence intervals and paired tests on the external set.
-\item The conclusions are checked against the labelling basis, missing gases,
+\item The conclusions are checked against the labeling basis, missing gases,
       CO and CO\textsubscript{2}, and 69 transformers with no diagnosed fault.
 \item A hybrid model that defers to the Duval Triangle when unsure is run on an
-      ESP32, with its accuracy, time, memory and energy per diagnosis measured.
+      ESP32, with its accuracy, time, memory, and energy per diagnosis measured.
 \end{enumerate}
 \IEEEpubidadjcol
 
@@ -155,16 +149,14 @@ with a method of their own. Our contributions are as follows.
 
 The compilation \cite{picl} holds 1\,622 rows. They come from the IEC TC~10
 database of inspected faults \cite{duval2001}, a dataset on IEEE DataPort
-\cite{lidataport}, the case books of three utilities (NCEPR, NE Grid and
-Fujian, which have no separate publication and are cited here through the
+\cite{lidataport}, the case books of three utilities (NCEPR, NE Grid, and Fujian, which have no separate publication and are cited here through the
 compilation), and cases published in \cite{duval2002} and \cite{abusiada2015}.
 We kept the 638 rows that it marks as a confirmed single fault with a recorded
-fault cause. This leaves out the Fujian records labelled only by a ratio code,
+fault cause. This excludes the Fujian records labeled only by a ratio code,
 the 69 records without a diagnosed fault, two records of healthy units, and the
 28 rows that the compilation flags as repeats of a record from another source.
 All 638 belong to the six IEC classes. One row had more than two of the five
-gases missing and was dropped. Elsewhere a missing gas was set to 0\,ppm, which
-affects 27 of the final records, 17 of them in IEC TC~10. Eight exact repeats
+gases missing and was dropped. Elsewhere, a missing gas was set to 0\,ppm, which affected 27 of the final records, 17 of them in IEC TC~10. Eight exact repeats
 of a gas vector with the same label were removed, leaving 629 records
 (Table~\ref{tab:dataset}).
 
@@ -195,23 +187,21 @@ Total           & 37 & 102 & 242 & 40 & 69 & 139 & 629 \\
 
 \subsection{How the Labels Were Obtained}
 
-Most labels come from inspection, repair records or utility case books. Three
-groups are weaker, and Section~IV-E repeats the main analyses without them. In
-45 records the fault was found on inspection but its sub-class (T1, T2 or T3,
-or D1 against D2) was assigned from an IEC gas ratio. They include all 16 T1
-and T2 cases of IEC TC~10, 10 NE Grid records and 19 published cases. Seven
+Most labels come from inspection, repair records, or utility case books. Three
+groups are weaker, and Section~IV-E repeats the main analyses without them. In 45 records, the fault was found on inspection, but its subclass (T1, T2, or T3, or D1 against D2) was assigned from an IEC gas ratio. They include all 16 T1
+and T2 cases of IEC TC~10, 10 NE Grid records, and 19 published cases. Seven
 published cases are laboratory simulations, not faults in service. The 80 IEEE
 DataPort labels are used as published; how they were obtained is not stated.
 
 \subsection{Development Pool and External Set}
 
-The 116 IEC TC~10 cases form the external test set and the other 513 records
+The 116 IEC TC~10 cases form the external test set, and the other 513 records
 the development pool. Each record carries the identifier of its transformer or
 case: the pool holds 237 transformers, NCEPR contributes 351 records from 107
 of them, with up to 30 from one unit, and Fujian 13 records from two. No IEC
 TC~10 gas vector repeats a development record or lies within 2\% of one on
-every gas. Inside the pool, one cross-source pair agrees within 2\% on every gas: a DataPort record labelled T1 and a published case
-labelled T2 \cite{duval2002}.
+every gas. Inside the pool, one cross-source pair agrees within 2\% on every gas: a DataPort record labeled T1 and a published case
+labeled T2 \cite{duval2002}.
 
 %% =====================================================================
 \section{Methods}
@@ -221,22 +211,21 @@ labelled T2 \cite{duval2002}.
 The same random forest \cite{breiman2001} with 500 trees, as implemented in
 scikit-learn \cite{pedregosa2011}, was trained and tested under five protocols
 that differ only in how the records are split.
-\textit{P1:} stratified five-fold cross-validation (CV) on all 629 records
+\textit{P1:} Stratified five-fold cross-validation (CV) on all 629 records
 pooled, ignoring transformers and sources.
-\textit{P2:} the same on the 513 development records.
-\textit{P3:} stratified group five-fold CV on the development pool, with all
+\textit{P2:} The same on the 513 development records.
+\textit{P3:} Stratified group five-fold CV on the development pool, with all
 records of a transformer in one fold.
-\textit{P4:} leave-one-source-out on the development pool, with four folds;
+\textit{P4:} Leave-one-source-out on the development pool, with four folds;
 NE Grid and Fujian form one fold because Fujian alone has 13 records in two
 classes.
-\textit{P5:} training on the whole development pool and testing once on IEC
+\textit{P5:} Training on the whole development pool and testing once on IEC
 TC~10. P1 to P3 were repeated with five random seeds.
 
 Each protocol is scored against two references on the same test records: a
 majority-class predictor, which always gives the most common class of its
 training fold, and Duval Triangle~1, which needs no training. Rule outputs
-outside the six classes (the DT zone of the triangle, the S zone of the
-pentagon and unresolved ratio codes) count as errors.
+outside the six classes (the DT zone of the triangle, the S zone of the pentagon, and unresolved ratio codes) count as errors.
 
 \subsection{Features}
 
@@ -253,7 +242,7 @@ each as $\log_{10}$ of $(a+1)/(b+1)$. Against the five log gases alone, the 19
 features raised the macro-F1 on IEC TC~10 of logistic regression from 0.572 to
 0.627 and of the class-balanced edge forest (Section~III-D) from 0.451 to
 0.511, and left the 500-tree forest unchanged (0.492 and 0.495). The feature
-groups were not tested one at a time.
+groups were not tested individually.
 
 \subsection{Source-Balanced Weights}
 
@@ -275,18 +264,18 @@ over the whole training set.
 \subsection{Classifiers and Model Selection}
 
 Eight classifiers were compared under grouped CV: logistic regression,
-$k$-nearest neighbours, an RBF support-vector machine, a random forest and
+$k$-nearest neighbors, an RBF support vector machine, a random forest and
 extra-trees (500 trees each), histogram gradient boosting, a two-layer
 perceptron, and a forest small enough for a microcontroller (the edge forest:
 30 trees, maximum depth 8, at least two records per leaf).
 
-For the deployed model we ranked 80 configurations by mean macro-F1 over the
+For the deployed model, we ranked 80 configurations by mean macro-F1 over the
 leave-one-source-out folds of the development pool. They crossed four learners
-(logistic regression, random forest, gradient boosting and the edge forest),
+(logistic regression, random forest, gradient boosting, and the edge forest),
 the presence or absence of 14 indicators of the zone assigned by the triangle
 and the pentagon, class- or source-balanced weights, and either no fallback or
-a fallback to the Duval Triangle below a confidence of 0.4, 0.5, 0.6 or 0.7. The
-ranking was flat. The three best configurations scored 0.554, 0.554 and 0.553;
+a fallback to the Duval Triangle below a confidence of 0.4, 0.5, 0.6, or 0.7. The
+ranking was flat. The three best configurations scored 0.554, 0.554, and 0.553;
 the Duval Pentagon alone scored 0.555, above every learned configuration. We
 kept the best configuration that fits the microcontroller: the edge forest
 without zone indicators, source-balanced, with fallback below 0.5. Its pooled
@@ -299,8 +288,8 @@ optimum.
 Class probabilities of the edge forest were calibrated by Platt scaling
 \cite{platt1999, niculescu2005}, one class against the rest, on five-fold
 cross-validated predictions of the training data. When the largest calibrated
-probability is below 0.5 the device reports the Duval Triangle zone instead,
-and when that zone is DT it asks for a laboratory sample. Calibration improved
+probability is below 0.5, the device reports the Duval Triangle zone instead,
+and when that zone is DT, it asks for a laboratory sample. Calibration improved
 the confidence at some cost in accuracy: for the class-balanced
 edge forest on IEC TC~10 it lowered the expected calibration error
 \cite{guo2017} from 0.171 to 0.120 and the accuracy from 67.2\% to 64.7\%.
@@ -319,19 +308,17 @@ noise.
 \subsection{Implementation on the ESP32}
 
 The calibrated forest, the features, Duval Triangle~1 and the hybrid rule were
-written out as dependency-free C. Each tree is stored as flat arrays of split
-feature, threshold and child index, with a table of leaf class probabilities;
+written out as dependency-free C. Each tree is stored as flat arrays of split feature, threshold, and child index, with a table of leaf class probabilities;
 these arrays take 60\,776 bytes. The floating-point units of Espressif's
 processors handle single precision only, and \texttt{double} arithmetic runs in
 software \cite{espressif2025}, so every variable and constant in the C code is
-\texttt{float}. On a desktop computer the C code and the Python model agreed on
-all 629 records and the 69 records of Section~IV-F, with a largest difference
+of type \texttt{float}. On a desktop computer, the C code and the Python model agreed on
+all 629 records and the 69 records of Section~IV-F, with the largest difference
 of $6.2\times10^{-7}$ in any class probability.
 
 The code was then built with the Arduino core and run on an ESP32 development
 board (ESP32-D0WD-V3, 4\,MB flash) with the 116 IEC TC~10 cases stored on the
-chip. Time per diagnosis was averaged over 1\,000 calls at 240, 160 and
-80\,MHz, and the Duval Triangle alone was timed the same way. Stack use was read
+chip. Time per diagnosis was averaged over 1\,000 calls at 240, 160, and 80\,MHz, and the Duval Triangle alone was timed the same way. Stack use was read
 from a task that only ran diagnoses. Supply current was read with a handheld
 multimeter on its 200\,mA range (0.1\,mA resolution), in series with the
 board's 5\,V input, while the board alternated 15\,s idle and 15\,s of
@@ -351,8 +338,7 @@ with $V = 5.04$\,V and $t$ the mean time per diagnosis.
 Table~\ref{tab:protocol} and Fig.~\ref{fig_protocol} show the forest under the
 five protocols. With class-balanced weights, accuracy fell from 81.8\% under
 random CV to 64.0\% when transformers were kept apart and to 40.2\% when
-sources were kept apart; macro-F1 fell from 0.789 to 0.347. Under P4 the forest
-beat the majority class (18.5\%), whose training majority rarely matches the
+sources were kept apart; macro-F1 fell from 0.789 to 0.347. Under P4, the forest beat the majority class (18.5\%), whose training majority rarely matches the
 held-out source, but lost to the Duval Triangle (52.1\%).
 
 \begin{table}[!t]
@@ -391,8 +377,7 @@ Holding out NCEPR leaves only 162 training records, so the fall under P4 could
 reflect a smaller training set rather than a new source. We repeated grouped CV
 with the training folds cut at random to the size that each source leaves when
 it is held out, and scored the records of that source (Fig.~\ref{fig_shift}a).
-On NCEPR, accuracy was 66.6\% with full training folds, 61.7\% with 162
-training records and 36.8\% with NCEPR held out. On IEEE DataPort, where the two
+On NCEPR, accuracy was 66.6\% with full training folds, 61.7\% with 162 training records, and 36.8\% with NCEPR held out. On IEEE DataPort, where the two
 training sets are already of similar size, it was 65.3\% against 41.3\%. For NE
 Grid with Fujian and for the published cases, holding the source out cost
 nothing. Pool-wide, grouped CV accuracy rose only from 59.0\% with 60
@@ -410,13 +395,11 @@ source-held-out result for NCEPR.}
 \label{fig_shift}
 \end{figure*}
 
-A new source can also bring a different mix of fault classes. To bound that
-effect we gave each training set, by sample weights, the class mix of the
+A new source can also bring a different mix of fault classes. To bound that effect, we gave each training set, by sample weights, the class mix of the
 held-out source, which no real deployment would know. Accuracy rose from 41.3\%
-to 50.0\% on DataPort, from 43.1\% to 52.9\% on NE Grid with Fujian and from
+to 50.0\% on DataPort, from 43.1\% to 52.9\% on NE Grid with Fujian, and from
 71.0\% to 74.2\% on the published cases, but fell from 36.8\% to 34.5\% on
-NCEPR. On the small sources part of the loss is a matter of class mix; on NCEPR
-it lies in the gas patterns or the labels. The Duval Triangle, which has no
+NCEPR. On the small sources, part of the loss is a matter of class mix; on NCEPR, it lies in the gas patterns or the labels. The Duval Triangle, which has no
 training data at all, also did poorly on NCEPR (44.7\%) while reaching 73.8\%
 on DataPort (Table~\ref{tab:loso}). On every held-out source except the
 published cases, the best learned model scored below the better Duval method.
@@ -449,12 +432,11 @@ Hybrid edge         & 39.6 & 63.8 & 45.1 & 87.1 \\
 \subsection{Source-Balanced Weights}
 
 Source-balanced weights helped wherever the test source was new and cost
-accuracy wherever it was not. Under P4 they raised the forest from 40.2\% to
+accuracy wherever it was not. Under P4, they raised the forest from 40.2\% to
 45.6\%, and they improved every held-out source in Table~\ref{tab:loso}. On IEC
 TC~10 the gain was 9.5 points for the seed used throughout (95\% CI 2.6 to
 17.2; McNemar $p = 0.019$, 15 cases against 4) and 7.2 points on average over
-20 seeds, between 4.3 and 8.6 points in every one. Under random and grouped CV
-the same weights lowered accuracy, from 81.8\% to 77.4\% and from 64.0\% to
+20 seeds, between 4.3 and 8.6 points in every one. Under random and grouped CV, the same weights lowered accuracy, from 81.8\% to 77.4\% and from 64.0\% to
 57.9\%. They trade fit to the dominant source for transfer to new ones, and
 random-split protocols reward the opposite trade.
 
@@ -465,7 +447,7 @@ was the most accurate at 85.3\%. The exported hybrid model and the Duval
 Pentagon both reached 81.0\%, and the edge forest without fallback 77.6\%. The
 hybrid model was 4.3 points below the Triangle (95\% CI $-11.2$ to 2.6; McNemar
 $p = 0.33$, 6 cases against 11) and level with the Pentagon (95\% CI $-6.0$ to
-6.9). The exported model is a weak draw: over 20 training seeds the hybrid model
+6.9). The exported model is a weak draw: over 20 training seeds, the hybrid model
 averaged 83.3\% (range 80.2\% to 85.3\%) and deferred 4.3\% to 13.8\% of the cases
 to the Triangle. It scored below the Triangle with 19 seeds and level with one,
 and no seed gave $p < 0.05$. The exported model deferred 6.9\% of the cases and
@@ -509,39 +491,35 @@ edge model as exported to C.}
 \label{fig_confusion}
 \end{figure*}
 
-The errors sit mostly in the thermal classes (Fig.~\ref{fig_confusion}). Every
-method recognised fewer than half of the 12 T2 cases: 42\% for each Duval
+The errors are mostly in the thermal classes (Fig.~\ref{fig_confusion}). Every
+method recognized fewer than half of the 12 T2 cases: 42\% for each Duval
 method and 25\% for the hybrid model. The hybrid model did better on D1 (92\%
 against 81\%) and on the four T1 cases (three against two). All 16 T1 and T2
-cases of IEC TC~10 had their sub-class set from the
+cases of IEC TC~10 had their subclass set from the
 C\textsubscript{2}H\textsubscript{4}/C\textsubscript{2}H\textsubscript{6}
 ratio, so these scores measure agreement with that ratio as much as with the
 fault temperature.
 
 \subsection{Sensitivity Analyses}
 
-\textit{Label basis.} Removing the 45 records with a ratio-derived sub-class and
+\textit{Label basis.} Removing the 45 records with a ratio-derived subclass and
 the seven laboratory records left 477 development and 100 IEC TC~10 records.
-The conclusions held and the gap to the rules widened. Under P4 the forest
-scored 36.5\% (class-balanced) and 39.6\% (source-balanced) against 50.5\% for
-the Duval Triangle. On the 100 external cases the Triangle reached 92.0\% and
+The conclusions held and the gap to the rules widened. Under P4, the forest scored 36.5\% (class-balanced) and 39.6\% (source-balanced) against 50.5\% for
+the Duval Triangle. On the 100 external cases, the Triangle reached 92.0\% and
 the Pentagon 86.0\%. The original hybrid model scored 88.0\% on these cases; a
 hybrid model retrained without the removed records scored 83.0\% (McNemar
-$p = 0.012$ against the Triangle, 1 case against 10). With IEEE DataPort also
-left out of training, the retrained hybrid model fell to 71.0\% ($p < 0.001$,
+$p = 0.012$ against the Triangle, 1 case against 10). With IEEE DataPort also excluded from training, the retrained hybrid model fell to 71.0\% ($p < 0.001$,
 1 against 22). Much of the learned models' accuracy on IEC TC~10 therefore
-rests on one source whose labelling is undocumented.
+rests on one source whose labeling is undocumented.
 
 \textit{Missing gases.} Without the 27 records with a gas set to 0\,ppm, the
 cross-validation results moved by less than two points (P4: 39.4\%
-class-balanced, 44.1\% source-balanced, 51.7\% Duval Triangle). On the
-remaining 99 external cases the hybrid model reached 88.9\%, the Duval Triangle
-89.9\% and the Pentagon 82.8\%; the excluded cases are harder ones.
+class-balanced, 44.1\% source-balanced, 51.7\% Duval Triangle). On the remaining 99 external cases, the hybrid model reached 88.9\%, the Duval Triangle 89.9\%, and the Pentagon 82.8\%; the excluded cases are harder ones.
 
 \textit{CO and CO\textsubscript{2}.} For the 414 development and 111 external
 records that report both gases, adding their logarithms and the logarithm of
-their ratio to the source-balanced forest moved grouped CV accuracy from 62.0\%
-to 61.8\%, left leave-one-source-out accuracy at 45.9\%, and raised IEC TC~10
+their ratio to the source-balanced forest moved the grouped CV accuracy from 62.0\%
+to 61.8\%, left the leave-one-source-out accuracy at 45.9\%, and raised IEC TC~10
 accuracy from 71.2\% to 76.6\%. The external gain did not appear in
 development.
 
@@ -560,15 +538,15 @@ units to build and test such a stage here.
 
 \subsection{Sensor Error}
 
-On-line sensors are less precise than laboratory chromatographs, and noise
+Online sensors are less precise than laboratory chromatographs, and noise
 in the gas readings has been used to test DGA classifiers before
 \cite{taha2021}. We multiplied
 each gas by $\exp(\varepsilon)$ with $\varepsilon \sim \mathcal{N}(0,
 \sigma^2)$, set readings below 1\,ppm to zero, and averaged 30 draws per level
 (Fig.~\ref{fig_noise}). A $\sigma$ of 0.3 spans factors of 0.74 to 1.35 at one
-standard deviation. At that level the hybrid model kept 72.8\% on IEC TC~10,
-the Duval Triangle 71.6\% and the Pentagon 70.6\%; at $\sigma = 0.5$ they scored
-61.3\%, 61.9\% and 62.4\%. The hybrid model lost accuracy more slowly than the
+standard deviation. At that level, the hybrid model kept 72.8\% on IEC TC~10,
+the Duval Triangle 71.6\%, and the Pentagon 70.6\%; at $\sigma = 0.5$ they scored
+61.3\%, 61.9\%, and 62.4\%. The hybrid model lost accuracy more slowly than the
 Triangle, partly because it passes its least certain cases to the Triangle.
 
 \begin{figure}[!t]
@@ -587,10 +565,9 @@ $1.8\times10^{-7}$ and the board made the same 94 correct diagnoses.
 Table~\ref{tab:esp32} gives time and current. A diagnosis took 207.5\,\textmu s
 at 240\,MHz (49\,941 cycles; 137 to 340\,\textmu s over 1\,000 calls), 70 to 110
 times as long as the Duval Triangle alone. Fewer cycles were needed at lower
-clocks (29\,537 at 80\,MHz), probably because the model is read from external
-flash, whose access time does not scale with the processor clock. The energy
+clocks (29\,537 at 80\,MHz), probably because the model is read from an external flash, whose access time does not scale with the processor clock. The energy
 per diagnosis from (\ref{eq:energy}), 17.5 to 19.0\,\textmu J, hardly depended
-on the clock. At one diagnosis every 10\,min it adds 2.7\,mJ a day, about
+on the clock. At one diagnosis every 10\,min, it adds 2.7\,mJ a day, about
 $10^{-7}$ of what the idle board uses. These currents include the board's USB
 interface and linear regulator. Inference allocated no heap memory, and the
 task that ran diagnoses used 936 bytes of stack.
@@ -624,9 +601,9 @@ still gave 64.0\% because it keeps every source in training. A DGA classifier
 should therefore be reported on held-out sources, beside the majority class and
 the Duval methods on the same records.
 
-On these data no learned model beat the Duval methods on a source it had not
+On these data, no learned model beat the Duval methods on a source it had not
 seen. The forests did better under grouped CV (64.0\% against 52.1\%), but that
-comparison favours a model that already knows the source. On IEC TC~10 the gap
+comparison favors a model that already knows the source. On IEC TC~10 the gap
 to the Triangle was within noise with all labels and became significant once
 ratio-derived labels were removed. The benchmark is not neutral either way: the
 Duval methods were developed partly on the IEC TC~10 cases \cite{duval2001,
@@ -635,14 +612,14 @@ duval2002}, and its T1 and T2 labels come from a gas ratio.
 For a monitor built around a microcontroller, the Duval Triangle is 70 to 110
 times cheaper to run and was as accurate as any learned model on unseen fleets.
 A learned model adds a calibrated confidence and could adapt to a fleet as
-local diagnoses accumulate, which we have not tested. Either way the energy of
+local diagnoses accumulate, which we have not tested. Either way, the energy of
 the classifier is negligible, and what the monitor lacks is a stage that
 decides whether there is a fault at all.
 
-The study has further limits. The dataset is small, one source dominates it, and
+The study has further limitations. The dataset is small, one source dominates it, and
 two of the four development sources carry most of the source effect. The
-learned models depend on the IEEE DataPort records, whose labelling basis is
-unknown. All gas values come from laboratory chromatography, not on-line
+learned models depend on the IEEE DataPort records, whose labeling basis is
+unknown. All gas values come from laboratory chromatography, not online
 sensors. Records with more than one fault were excluded. The model-selection
 ranking was flat. Power was measured for the whole board, which read stored rather than live
 gas values.
@@ -659,8 +636,8 @@ unseen sources. A hybrid model needs 59\,kB of flash and about 19\,\textmu J
 per diagnosis on an ESP32; it averaged about 2 points below the Triangle on IEC
 TC~10, fell 9 points behind with ratio-derived labels removed, and named faults
 in transformers that had none. DGA classifiers should be evaluated on held-out
-sources against the Duval methods, and on-line monitors should establish that a
-fault exists before classifying it. Code, results and firmware are at
+sources against the Duval methods, and online monitors should establish that a
+fault exists before classifying it. Code, results, and firmware are available at
 \url{https://github.com/harishkumar63/Source-Held-Out-Evaluation-of-Machine-Learning-DGA-Diagnosis-With-an-ESP32-Implementation}.
 
 %% =====================================================================
