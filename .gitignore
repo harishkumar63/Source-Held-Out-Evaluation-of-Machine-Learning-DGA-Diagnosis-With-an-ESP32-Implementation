@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Large or regenerable model files
+*.pkl
+*.joblib
+
+# Input data and derived records: not redistributed (no licence on the source compilation)
+data/*.csv
+results/dga_clean.csv
+results/firmware/
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Host test binary
+dga_test
+dga_test.exe
+
+# Local files kept outside the repository
+_local_only/
+_to_delete/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Author photographs (shown in the PDF, not distributed separately)
+paper/harish.png
+paper/jacob.png
+paper/belwin.png

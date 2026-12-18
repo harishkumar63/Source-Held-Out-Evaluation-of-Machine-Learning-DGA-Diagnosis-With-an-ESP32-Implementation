@@ -1,0 +1,5 @@
+source,n_loso_train,grouped_full,grouped_size_matched,sd_size_matched,loso
+IEEE DataPort,433,0.6525,0.6525,0.0511,0.4125
+NCEPR,162,0.6661,0.6171,0.046,0.3675
+NE Grid + Fujian,462,0.4196,0.4196,0.0175,0.4314
+Published cases,482,0.6774,0.6774,0.0228,0.7097

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite the paper below, the PICL data compilation and the original data sources."
+title: "Dissolved Gas Analyser: source-held-out evaluation and an ESP32 implementation"
+license: MIT
+type: software
+authors:
+  - given-names: "Harish Kumar"
+    family-names: "M"
+    affiliation: "School of Electrical Engineering (SELECT), Vellore Institute of Technology, Vellore, India"
+  - given-names: "Jacob Raglend"
+    family-names: "I"
+    affiliation: "School of Electrical Engineering (SELECT), Vellore Institute of Technology, Vellore, India"
+  - given-names: "Belwin Edward"
+    family-names: "J"
+    affiliation: "School of Electrical Engineering (SELECT), Vellore Institute of Technology, Vellore, India"
+preferred-citation:
+  type: article
+  title: "Source-Held-Out Evaluation of Machine-Learning DGA Diagnosis With an ESP32 Implementation"
+  journal: "IEEE Transactions on Dielectrics and Electrical Insulation"
+  status: submitted
+  authors:
+    - given-names: "Harish Kumar"
+      family-names: "M"
+    - given-names: "Jacob Raglend"
+      family-names: "I"
+    - given-names: "Belwin Edward"
+      family-names: "J"

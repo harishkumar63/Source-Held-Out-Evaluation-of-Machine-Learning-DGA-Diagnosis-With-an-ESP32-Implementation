@@ -1,0 +1,7 @@
+# ESP32-D0WD-V3 rev 3.1, Arduino core, sketch DGA_ESP32_Test v2, 2026-12-15
+# Speed: 1000 calls per clock (Serial log 21:09). Current: handheld DMM, 200 mA range, 0.1 mA resolution, in series at 5.04 V board input (VIN), USB unplugged
+clock_MHz,model_mean_us,model_cycles,model_min_us,model_max_us,duval_mean_us,duval_cycles,idle_mA_r1,busy_mA_r1,idle_mA_r2,busy_mA_r2,idle_mA_mean,busy_mA_mean,extra_mW,extra_energy_uJ_per_diagnosis
+240,207.5,49941,137,340,1.92,587,44.8,63.0,45.1,63.2,44.95,63.10,91.5,19.0
+160,247.1,39652,174,385,2.73,552,38.3,53.1,38.6,53.3,38.45,53.20,74.3,18.4
+80,368.0,29537,285,514,5.29,522,31.8,41.3,31.9,41.3,31.85,41.30,47.6,17.5
+# stack used by a task that only runs diagnoses: 936 bytes; heap change: 0; sketch size 356736 bytes; correctness PASS 116/116, max prob diff 1.79e-7

@@ -1,0 +1,14 @@
+{
+ "t64": {
+  "n": 698,
+  "max_prob_diff": 5.207152480313226e-07,
+  "label_agreement": 1.0,
+  "n_disagree": 0
+ },
+ "t32": {
+  "n": 698,
+  "max_prob_diff": 6.175610997027903e-07,
+  "label_agreement": 1.0,
+  "n_disagree": 0
+ }
+}

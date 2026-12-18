@@ -1,0 +1,21 @@
+data,protocol,model,n_test,accuracy,acc_sd,macro_f1
+full,P1,Duval Triangle 1,629,0.5819,0.0,0.5231
+full,P1,Majority class,629,0.3847,0.0,0.0926
+full,P1,RF class-bal.,629,0.8193,0.0092,0.7924
+full,P1,RF source-bal.,629,0.7721,0.0159,0.7526
+full,P2,Duval Triangle 1,513,0.5205,0.0,0.4693
+full,P2,Majority class,513,0.3782,0.0,0.0915
+full,P2,RF class-bal.,513,0.8155,0.0088,0.7909
+full,P2,RF source-bal.,513,0.7732,0.0056,0.76
+full,P3,Duval Triangle 1,513,0.5205,0.0,0.4693
+full,P3,Majority class,513,0.3782,0.0,0.0915
+full,P3,RF class-bal.,513,0.6368,0.0137,0.5381
+full,P3,RF source-bal.,513,0.5861,0.017,0.5092
+full,P4,Duval Triangle 1,513,0.5205,,0.4693
+full,P4,Majority class,513,0.1852,,0.0708
+full,P4,RF class-bal.,513,0.4016,,0.347
+full,P4,RF source-bal.,513,0.4561,,0.4012
+full,P5,Duval Triangle 1,116,0.8534,,0.7566
+full,P5,Majority class,116,0.4138,,0.0976
+full,P5,RF class-bal.,116,0.6983,,0.5255
+full,P5,RF source-bal.,116,0.7931,,0.6781

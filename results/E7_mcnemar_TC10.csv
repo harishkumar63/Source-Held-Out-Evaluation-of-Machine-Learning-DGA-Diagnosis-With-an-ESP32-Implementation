@@ -1,0 +1,4 @@
+comparison,only_model_right,only_duval_right,p_value
+best overall (LOSO-dev) vs Duval Triangle 1,0,2,0.5
+best ML-only vs Duval Triangle 1,7,13,0.26317596435546875
+best edge model vs Duval Triangle 1,4,6,0.75390625

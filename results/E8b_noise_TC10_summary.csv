@@ -1,0 +1,45 @@
+,,accuracy,accuracy,macro_f1,macro_f1
+,,mean,std,mean,std
+model,sigma,,,,
+Duval Pentagon 1,0.0,0.8103,,0.743,
+Duval Pentagon 1,0.1,0.7839,0.0232,0.7327,0.0291
+Duval Pentagon 1,0.2,0.7399,0.0247,0.6979,0.0259
+Duval Pentagon 1,0.3,0.7063,0.0285,0.6666,0.036
+Duval Pentagon 1,0.5,0.6241,0.0415,0.595,0.0403
+Duval Pentagon 1,0.75,0.5586,0.0424,0.5467,0.0545
+Duval Pentagon 1,1.0,0.4761,0.0349,0.4617,0.0414
+Duval Triangle 1,0.0,0.8534,,0.7566,
+Duval Triangle 1,0.1,0.8241,0.0189,0.7646,0.0242
+Duval Triangle 1,0.2,0.7652,0.0253,0.7156,0.0299
+Duval Triangle 1,0.3,0.7164,0.0323,0.6965,0.0418
+Duval Triangle 1,0.5,0.6187,0.0415,0.6184,0.0484
+Duval Triangle 1,0.75,0.5443,0.0366,0.5632,0.0456
+Duval Triangle 1,1.0,0.456,0.0457,0.479,0.0579
+EdgeRF alone (clean training),0.0,0.7759,,0.652,
+EdgeRF alone (clean training),0.1,0.7718,0.022,0.6592,0.0276
+EdgeRF alone (clean training),0.2,0.7445,0.0233,0.6488,0.025
+EdgeRF alone (clean training),0.3,0.7106,0.0297,0.6275,0.0319
+EdgeRF alone (clean training),0.5,0.6052,0.0372,0.5447,0.0356
+EdgeRF alone (clean training),0.75,0.5351,0.0402,0.4988,0.0393
+EdgeRF alone (clean training),1.0,0.4457,0.0504,0.4195,0.0488
+EdgeRF alone (noise-augmented training),0.0,0.7414,,0.5616,
+EdgeRF alone (noise-augmented training),0.1,0.7598,0.0167,0.6181,0.0282
+EdgeRF alone (noise-augmented training),0.2,0.733,0.0231,0.6041,0.0342
+EdgeRF alone (noise-augmented training),0.3,0.7247,0.0275,0.6181,0.0349
+EdgeRF alone (noise-augmented training),0.5,0.6612,0.0358,0.5756,0.0416
+EdgeRF alone (noise-augmented training),0.75,0.5974,0.0422,0.5283,0.0421
+EdgeRF alone (noise-augmented training),1.0,0.533,0.0539,0.4848,0.0428
+Hybrid edge model (clean training),0.0,0.8103,,0.7163,
+Hybrid edge model (clean training),0.1,0.8043,0.017,0.7149,0.0144
+Hybrid edge model (clean training),0.2,0.7629,0.0261,0.6969,0.0273
+Hybrid edge model (clean training),0.3,0.7284,0.0254,0.6771,0.0237
+Hybrid edge model (clean training),0.5,0.6129,0.0406,0.5878,0.041
+Hybrid edge model (clean training),0.75,0.5411,0.04,0.537,0.0406
+Hybrid edge model (clean training),1.0,0.4534,0.0512,0.4562,0.0448
+Hybrid edge model (noise-augmented training),0.0,0.7586,,0.5846,
+Hybrid edge model (noise-augmented training),0.1,0.7727,0.0159,0.6345,0.0291
+Hybrid edge model (noise-augmented training),0.2,0.7468,0.0258,0.6243,0.0373
+Hybrid edge model (noise-augmented training),0.3,0.7379,0.0301,0.6354,0.0385
+Hybrid edge model (noise-augmented training),0.5,0.6649,0.0388,0.5865,0.0457
+Hybrid edge model (noise-augmented training),0.75,0.6003,0.0424,0.5412,0.0409
+Hybrid edge model (noise-augmented training),1.0,0.5276,0.0516,0.49,0.0391

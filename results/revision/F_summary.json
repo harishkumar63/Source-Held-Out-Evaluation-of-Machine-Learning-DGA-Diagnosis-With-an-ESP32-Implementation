@@ -1,0 +1,84 @@
+{
+ "F1": {
+  "rf_class": {
+   "mean": 0.722,
+   "sd": 0.0134,
+   "min": 0.7069,
+   "max": 0.75
+  },
+  "rf_source": {
+   "mean": 0.7944,
+   "sd": 0.0064,
+   "min": 0.7759,
+   "max": 0.8017
+  },
+  "edge_alone": {
+   "mean": 0.8078,
+   "sd": 0.0188,
+   "min": 0.7586,
+   "max": 0.8534
+  },
+  "hybrid": {
+   "mean": 0.8328,
+   "sd": 0.0135,
+   "min": 0.8017,
+   "max": 0.8534
+  },
+  "deferred": {
+   "mean": 0.0948,
+   "sd": 0.0236,
+   "min": 0.0431,
+   "max": 0.1379
+  },
+  "hybrid_minus_duval": {
+   "mean": -0.0207,
+   "sd": 0.0135,
+   "min": -0.0517,
+   "max": 0.0
+  },
+  "source_minus_class": {
+   "mean": 0.0724,
+   "min": 0.0431
+  },
+  "seeds_hybrid_below_duval": 19,
+  "seeds_mcnemar_p_below_0.05": 0,
+  "duval_TC10": 0.8534
+ },
+ "F2": {
+  "pairs": 1,
+  "same_label": 0,
+  "by_sources": {
+   "IEEE DataPort | Published cases": 1
+  }
+ },
+ "F3": [
+  {
+   "held_out": "IEEE DataPort",
+   "n": 80,
+   "class-balanced": 0.4125,
+   "target class mix (oracle)": 0.5,
+   "majority_of_target": 0.2375
+  },
+  {
+   "held_out": "NCEPR",
+   "n": 351,
+   "class-balanced": 0.3675,
+   "target class mix (oracle)": 0.3447,
+   "majority_of_target": 0.5071
+  },
+  {
+   "held_out": "NE Grid + Fujian",
+   "n": 51,
+   "class-balanced": 0.4314,
+   "target class mix (oracle)": 0.5294,
+   "majority_of_target": 0.3333
+  },
+  {
+   "held_out": "Published cases",
+   "n": 31,
+   "class-balanced": 0.7097,
+   "target class mix (oracle)": 0.7419,
+   "majority_of_target": 0.2258
+  }
+ ]
+}

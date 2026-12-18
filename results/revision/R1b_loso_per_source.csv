@@ -1,0 +1,25 @@
+held_out,n_test,n_train,model,accuracy,macro_f1
+IEEE DataPort,80,433,Majority class,0.0875,0.0268
+IEEE DataPort,80,433,Duval Triangle 1,0.7375,0.7116
+IEEE DataPort,80,433,Duval Pentagon 1,0.5875,0.5669
+IEEE DataPort,80,433,RF class-bal.,0.4125,0.3695
+IEEE DataPort,80,433,RF source-bal.,0.525,0.4611
+IEEE DataPort,80,433,Hybrid edge model,0.6375,0.6031
+NCEPR,351,162,Majority class,0.2251,0.0612
+NCEPR,351,162,Duval Triangle 1,0.4473,0.3021
+NCEPR,351,162,Duval Pentagon 1,0.5356,0.4801
+NCEPR,351,162,RF class-bal.,0.3675,0.2636
+NCEPR,351,162,RF source-bal.,0.4046,0.2879
+NCEPR,351,162,Hybrid edge model,0.396,0.3241
+NE Grid + Fujian,51,462,Majority class,0.1176,0.0351
+NE Grid + Fujian,51,462,Duval Triangle 1,0.5686,0.427
+NE Grid + Fujian,51,462,Duval Pentagon 1,0.6275,0.5233
+NE Grid + Fujian,51,462,RF class-bal.,0.4314,0.3633
+NE Grid + Fujian,51,462,RF source-bal.,0.4706,0.417
+NE Grid + Fujian,51,462,Hybrid edge model,0.451,0.4127
+Published cases,31,482,Majority class,0.0968,0.0294
+Published cases,31,482,Duval Triangle 1,0.7097,0.7026
+Published cases,31,482,Duval Pentagon 1,0.6774,0.6508
+Published cases,31,482,RF class-bal.,0.7097,0.6497
+Published cases,31,482,RF source-bal.,0.8387,0.7911
+Published cases,31,482,Hybrid edge model,0.871,0.8458

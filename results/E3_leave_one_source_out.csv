@@ -1,0 +1,21 @@
+held_out_source,n,model,accuracy,macro_f1,balanced_acc
+IEC TC 10,116,LogReg,0.7414,0.6267,0.6773
+IEC TC 10,116,"EdgeRF (30 trees, depth 8)",0.6724,0.5105,0.5353
+IEC TC 10,116,Duval Triangle 1,0.8534,0.7566,0.7654
+IEC TC 10,116,Duval Pentagon 1,0.8103,0.743,0.766
+IEEE DataPort,80,LogReg,0.6375,0.5832,0.5925
+IEEE DataPort,80,"EdgeRF (30 trees, depth 8)",0.525,0.4999,0.5277
+IEEE DataPort,80,Duval Triangle 1,0.7375,0.7116,0.7317
+IEEE DataPort,80,Duval Pentagon 1,0.5875,0.5669,0.5468
+NCEPR,351,LogReg,0.433,0.3243,0.4646
+NCEPR,351,"EdgeRF (30 trees, depth 8)",0.3504,0.2289,0.3756
+NCEPR,351,Duval Triangle 1,0.4473,0.3021,0.3184
+NCEPR,351,Duval Pentagon 1,0.5356,0.4801,0.6316
+NE Grid + Fujian,51,LogReg,0.5098,0.436,0.5628
+NE Grid + Fujian,51,"EdgeRF (30 trees, depth 8)",0.451,0.3915,0.5304
+NE Grid + Fujian,51,Duval Triangle 1,0.5686,0.427,0.5922
+NE Grid + Fujian,51,Duval Pentagon 1,0.6275,0.5233,0.4768
+Published cases,31,LogReg,0.6774,0.6417,0.6762
+Published cases,31,"EdgeRF (30 trees, depth 8)",0.7742,0.7223,0.7556
+Published cases,31,Duval Triangle 1,0.7097,0.7026,0.7036
+Published cases,31,Duval Pentagon 1,0.6774,0.6508,0.6679

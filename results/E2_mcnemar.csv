@@ -1,0 +1,5 @@
+comparison,only_model_right,only_rule_right,p_value
+LogReg vs Duval Triangle 1,3,16,0.004425048828125
+LogReg vs Duval Pentagon 1,9,17,0.16863754391670227
+LogReg vs IEC 60599 ratios,41,16,0.001263559472435463
+EdgeRF vs LogReg,4,12,0.076812744140625

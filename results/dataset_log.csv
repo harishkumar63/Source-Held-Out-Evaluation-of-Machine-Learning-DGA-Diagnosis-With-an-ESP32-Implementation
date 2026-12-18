@@ -1,0 +1,7 @@
+step,records
+all records,1622
+confirmed single-fault records,638
+after dropping rows with >2 missing gases,637
+rows with 1-2 gases missing (set to 0 ppm),34
+exact repeated gas vector + label removed,8
+final records,629

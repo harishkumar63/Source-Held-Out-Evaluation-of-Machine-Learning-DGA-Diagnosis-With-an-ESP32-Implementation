@@ -1,0 +1,16 @@
+{
+  "trees": 30,
+  "nodes": 2620,
+  "leaves": 1325,
+  "model_array_bytes": 60776,
+  "hybrid_threshold": 0.5,
+  "noise_augmented": false,
+  "c_vs_python_max_prob_diff": 5.085257077652727e-07,
+  "c_vs_python_label_agreement": 1.0,
+  "TC10_accuracy": 0.8103448275862069,
+  "TC10_macro_f1": 0.7163495035348583,
+  "TC10_share_deferred_to_duval": 0.06896551724137931,
+  "TC10_share_sent_to_lab": 0.0,
+  "TC10_accuracy_ML_alone": 0.7758620689655172,
+  "TC10_accuracy_Duval": 0.853448275862069
+}

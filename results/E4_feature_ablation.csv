@@ -1,0 +1,7 @@
+features,model,dev_cv_macro_f1,TC10_macro_f1,TC10_accuracy
+5 log gases,LogReg,0.4739,0.5717,0.6983
+5 log gases,RandomForest,0.5125,0.4924,0.5776
+5 log gases,"EdgeRF (30 trees, depth 8)",0.5045,0.4505,0.5517
+all 19 features,LogReg,0.5664,0.6267,0.7414
+all 19 features,RandomForest,0.5185,0.4952,0.6466
+all 19 features,"EdgeRF (30 trees, depth 8)",0.5271,0.5105,0.6724

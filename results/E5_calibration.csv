@@ -1,0 +1,5 @@
+model,version,TC10_ECE,TC10_accuracy
+LogReg,uncalibrated,0.1149,0.7414
+LogReg,calibrated (sigmoid),0.1061,0.6121
+"EdgeRF (30 trees, depth 8)",uncalibrated,0.1712,0.6724
+"EdgeRF (30 trees, depth 8)",calibrated (sigmoid),0.1195,0.6466

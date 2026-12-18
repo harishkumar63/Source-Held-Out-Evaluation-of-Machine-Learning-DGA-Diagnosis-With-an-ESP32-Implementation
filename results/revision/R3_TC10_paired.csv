@@ -1,0 +1,5 @@
+a,b,diff,diff_ci_lo,diff_ci_hi,only_a_right,only_b_right,mcnemar_p
+Hybrid edge model,Duval Triangle 1,-0.0431,-0.1121,0.0259,6,11,0.3323
+Hybrid edge model,Duval Pentagon 1,0.0,-0.0603,0.069,7,7,1.0
+Edge forest alone,Duval Triangle 1,-0.0776,-0.1552,0.0,6,15,0.0784
+RF source-bal.,RF class-bal.,0.0948,0.0259,0.1724,15,4,0.0192

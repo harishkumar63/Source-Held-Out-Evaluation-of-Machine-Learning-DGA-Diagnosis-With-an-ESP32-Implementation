@@ -1,0 +1,43 @@
+{
+  "label_basis_counts": {
+    "ratio_subclass": 45,
+    "ratio_subclass_TC10": 16,
+    "laboratory": 7,
+    "imputed_zero": 27,
+    "imputed_zero_TC10": 17,
+    "strict_total": 577,
+    "strict_TC10": 100
+  },
+  "TC10_hybrid_deferred_share": 0.06896551724137931,
+  "TC10_hybrid_lab_share": 0.0,
+  "no_impute_TC10": {
+    "n": 99,
+    "hybrid": 0.8888888888888888,
+    "duval": 0.898989898989899,
+    "pentagon": 0.8282828282828283
+  },
+  "no_fault": {
+    "n": 69,
+    "transformers": 67,
+    "hybrid_outputs": {
+      "T1": 48,
+      "PD": 5,
+      "T3": 5,
+      "LAB": 5,
+      "T2": 5,
+      "D1": 1
+    },
+    "deferred_share": 0.14492753623188406,
+    "duval_outputs": {
+      "T1": 37,
+      "T2": 9,
+      "DT": 8,
+      "PD": 7,
+      "T3": 7,
+      "D1": 1
+    },
+    "auc_confidence_fault_vs_nofault": 0.6323088455772113,
+    "median_conf_nofault": 0.8125957951652181,
+    "median_conf_TC10": 0.8393676442070493
+  }
+}
