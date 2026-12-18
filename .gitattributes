@@ -1,0 +1,5 @@
+# Keep line endings as in the repository (LF), so run_all.sh works under WSL or Git Bash
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+*.eps binary

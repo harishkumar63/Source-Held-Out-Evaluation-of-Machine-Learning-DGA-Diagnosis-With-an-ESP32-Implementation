@@ -46,22 +46,23 @@
 \maketitle
 
 \begin{abstract}
-Machine-learning classifiers for dissolved gas analysis are usually scored on
-random splits of pooled records, which place samples of the same transformer,
-and of the same data source, on both sides of the split. We measured how much
-this inflates their accuracy, using fault records from six public sources and
-an international database of faults confirmed by inspection as an external
-test. A random forest that scored 81.8\% under random cross-validation fell to
-40.2\% when whole sources were held out, below the 52.1\% of the Duval Triangle
-on the same records. A size-matched control showed that most of the loss came
-from the change of source, not from the smaller training set. Weighting every source equally improved transfer, but
-no learned model surpassed the Duval methods on unseen sources. A hybrid model
-that defers to the Duval Triangle when unsure was run on a low-cost
-microcontroller, where it matched its reference implementation on every
-external case in well under a millisecond per diagnosis. Classifiers for
-dissolved gas analysis should be reported on held-out sources against the
-Duval methods, and on-line monitors need a fault-detection stage ahead of any
-classifier.
+Machine-learning classifiers for dissolved gas analysis of transformer
+insulating oil are usually scored on random splits of pooled records, which
+place samples of the same transformer, and of the same data source, on both
+sides of the split. This paper measures how much this inflates their accuracy,
+using fault records from six public sources and an international database of
+faults confirmed by inspection as an external test. A random forest that scores
+81.8\% under random cross-validation falls to 40.2\% when whole sources are
+held out, below the 52.1\% of the Duval Triangle on the same records. A
+size-matched control shows that most of the loss comes from the change of
+source, not from the smaller training set. Weighting every source equally
+improves transfer, but no learned model surpasses the Duval methods on unseen
+sources. A hybrid model that defers to the Duval Triangle when unsure runs on a
+low-cost microcontroller, where it matches its reference implementation on
+every external case in well under a millisecond per diagnosis. Classifiers for
+dissolved gas analysis should therefore be reported on held-out sources against
+the Duval methods, and on-line monitors for power transformers need a
+fault-detection stage ahead of any classifier.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -80,22 +81,21 @@ C\textsubscript{2}H\textsubscript{2}, C\textsubscript{2}H\textsubscript{4} and
 C\textsubscript{2}H\textsubscript{6} into one of six fault classes: partial
 discharge (PD), discharges of low and high energy (D1, D2), and thermal faults
 below 300\,\textdegree C (T1), between 300 and 700\,\textdegree C (T2) and above
-700\,\textdegree C (T3). The ratio codes of Rogers and of IEC~60599
-\cite{rogers1978, iec60599}, Duval Triangle~1 \cite{duval2002, duval2008} and
+700\,\textdegree C (T3). The ratio codes of IEC~60599
+\cite{iec60599}, Duval Triangle~1 \cite{duval2002} and
 the Duval Pentagon \cite{duval2014} are the schemes in common use, and IEEE
 C57.104 adds limits on gas levels and rates of increase that decide when a
 diagnosis is needed at all \cite{ieeec57}. The schemes do not always agree,
 and cases near zone boundaries are easily misread \cite{duvaldukarm2005,
-bakar2014, faiz2017}.
+bakar2014}.
 
 Oil samples sent to a laboratory are typically months apart, so on-line gas
 monitors are fitted to critical units \cite{bustamante2019}. A classifier
 running on a cheap microcontroller beside such a monitor could turn each
 reading into a fault class with a confidence attached. Learned classifiers for
 DGA have a long history: neural networks combined with expert rules
-\cite{wang1998, ghoneim2016}, support-vector machines \cite{bacha2012, li2016j},
-extreme learning machines \cite{li2016s}, fuzzy logic \cite{abusiada2012,
-abusiada2013} and hybrid schemes built on the rule methods
+\cite{ghoneim2016}, support-vector machines \cite{bacha2012, li2016j}, fuzzy
+logic \cite{abusiada2013} and hybrid schemes built on the rule methods
 \cite{ghoneimtaha2016}. Recent studies have added synthetic records for scarce
 fault classes \cite{kumar2024}, tolerance to measurement noise
 \cite{taha2021} and models whose decisions can be read directly
@@ -660,8 +660,8 @@ per diagnosis on an ESP32; it averaged about 2 points below the Triangle on IEC
 TC~10, fell 9 points behind with ratio-derived labels removed, and named faults
 in transformers that had none. DGA classifiers should be evaluated on held-out
 sources against the Duval methods, and on-line monitors should establish that a
-fault exists before classifying it. The code, the derived dataset and the
-firmware are available at [repository URL].
+fault exists before classifying it. Code, results and firmware are at
+\url{https://github.com/harishkumar63/Source-Held-Out-Evaluation-of-Machine-Learning-DGA-Diagnosis-With-an-ESP32-Implementation}.
 
 %% =====================================================================
 \section*{Acknowledgments}
@@ -673,7 +673,7 @@ editing of the text and with writing the analysis and firmware code. The
 authors reviewed and verified all content and take full responsibility for it.
 
 %% =====================================================================
-\begin{thebibliography}{41}
+\begin{thebibliography}{35}
 \bibliographystyle{IEEEtran}
 
 \bibitem{duval2002}
@@ -681,20 +681,10 @@ M.~Duval, ``A review of faults detectable by gas-in-oil analysis in
 transformers,'' \textit{IEEE Elect. Insul. Mag.}, vol.~18, no.~3, pp.~8--17,
 May/Jun. 2002, doi: 10.1109/MEI.2002.1014963.
 
-\bibitem{rogers1978}
-R.~R.~Rogers, ``IEEE and IEC codes to interpret incipient faults in
-transformers, using gas in oil analysis,'' \textit{IEEE Trans. Elect. Insul.},
-vol.~EI-13, no.~5, pp.~349--354, Oct. 1978, doi: 10.1109/TEI.1978.298141.
-
 \bibitem{iec60599}
 \textit{Mineral Oil-Filled Electrical Equipment in Service---Guidance on
 the Interpretation of Dissolved and Free Gases Analysis}, IEC 60599:2022,
 Ed.~4.0, Int. Electrotech. Comm., Geneva, Switzerland, 2022.
-
-\bibitem{duval2008}
-M.~Duval, ``The Duval triangle for load tap changers, non-mineral oils
-and low temperature faults in transformers,'' \textit{IEEE Elect. Insul. Mag.},
-vol.~24, no.~6, pp.~22--29, Nov./Dec. 2008, doi: 10.1109/MEI.2008.4665347.
 
 \bibitem{duval2014}
 M.~Duval and L.~Lamarre, ``The Duval Pentagon---A new complementary
@@ -718,22 +708,11 @@ analysis measurement and interpretation techniques,'' \textit{IEEE Elect.
 Insul. Mag.}, vol.~30, no.~3, pp.~39--49, May/Jun. 2014,
 doi: 10.1109/MEI.2014.6804740.
 
-\bibitem{faiz2017}
-J.~Faiz and M.~Soleimani, ``Dissolved gas analysis evaluation in
-electric power transformers using conventional methods a review,''
-\textit{IEEE Trans. Dielectr. Electr. Insul.}, vol.~24, no.~2,
-pp.~1239--1248, Apr. 2017, doi: 10.1109/TDEI.2017.005959.
-
 \bibitem{bustamante2019}
 S.~Bustamante, M.~Manana, A.~Arroyo, P.~Castro \textit{et~al.}, ``Dissolved
 gas analysis equipment for online monitoring of transformer oil: A review,''
 \textit{Sensors}, vol.~19, no.~19, Art. no.~4057, 2019,
 doi: 10.3390/s19194057.
-
-\bibitem{wang1998}
-Z.~Wang, Y.~Liu, and P.~J.~Griffin, ``A combined ANN and expert system
-tool for transformer fault diagnosis,'' \textit{IEEE Trans. Power Del.},
-vol.~13, no.~4, pp.~1224--1229, Oct. 1998, doi: 10.1109/61.714488.
 
 \bibitem{ghoneim2016}
 S.~S.~M.~Ghoneim, I.~B.~M.~Taha, and N.~I.~Elkalashy, ``Integrated
@@ -753,18 +732,6 @@ dissolved gas ratios selected by genetic algorithm for power transformer fault
 diagnosis based on support vector machine,'' \textit{IEEE Trans. Dielectr.
 Electr. Insul.}, vol.~23, no.~2, pp.~1198--1206, Apr. 2016,
 doi: 10.1109/TDEI.2015.005277.
-
-\bibitem{li2016s}
-S.~Li, G.~Wu, B.~Gao, C.~Hao, D.~Xin, and X.~Yin, ``Interpretation of
-DGA for transformer fault diagnosis with complementary SaE-ELM and arctangent
-transform,'' \textit{IEEE Trans. Dielectr. Electr. Insul.}, vol.~23, no.~1,
-pp.~586--595, Feb. 2016, doi: 10.1109/TDEI.2015.005410.
-
-\bibitem{abusiada2012}
-A.~Abu-Siada and S.~Islam, ``A new approach to identify power
-transformer criticality and asset management decision based on dissolved
-gas-in-oil analysis,'' \textit{IEEE Trans. Dielectr. Electr. Insul.},
-vol.~19, no.~3, pp.~1007--1012, Jun. 2012, doi: 10.1109/TDEI.2012.6215106.
 
 \bibitem{abusiada2013}
 A.~Abu-Siada, S.~Hmood, and S.~Islam, ``A new fuzzy logic approach for
